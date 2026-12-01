@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brasil Terra | Consultoria e Viabilidade Econômico-Financeira</title>
+    <meta name="description" content="Consultoria especializada em estudos de viabilidade econômico-financeira (EVTE), captação de recursos (FNO, BNDES), análise contábil e estruturação de projetos empresariais e rurais.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        bt: {
+                            blue: '#00388C',
+                            dark: '#041D44',
+                            navy: '#06285E',
+                            gold: '#F5B81C',
+                            goldHover: '#E0A40B',
+                            slate: '#0F172A',
+                            light: '#F8FAFC'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(4, 29, 68, 0.08)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                        'gold': '0 10px 25px -5px rgba(245, 184, 28, 0.35)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos Base e Utilitários */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        /* Animação de Revelação no Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Padrão Geométrico Sutil Inspirado na Marca */
+        .brand-grid-bg {
+            background-image: radial-gradient(rgba(0, 56, 140, 0.07) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #E2E8F0;
+            height: 0.5rem;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #00388C;
+            border: 3px solid #F5B81C;
+            height: 1.25rem;
+            width: 1.25rem;
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="bg-white antialiased selection:bg-bt-gold selection:text-bt-dark">
+
+    <!-- ===================================================================== -->
+    <!-- 1. CABEÇALHO / BARRA DE NAVEGAÇÃO FIXA                                -->
+    <!-- ===================================================================== -->
+    <header id="navbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo Vetorial Oficial Brasil Terra -->
+                <a href="#inicio" class="flex items-center group focus:outline-none" aria-label="Brasil Terra Consultoria e Viabilidade - Início">
+                    <svg class="h-11 sm:h-12 w-auto transition-transform duration-200 group-hover:scale-[1.01]" viewBox="0 0 385 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="10" width="24" height="90" fill="#F5B81C"/>
+                        <path d="M35 10H85C96.0457 10 105 18.9543 105 30V51H35V10Z" fill="#00388C"/>
+                        <rect x="35" y="58" width="70" height="42" fill="#F5B81C"/>
+                        <text x="122" y="48" fill="#0F172A" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="43" letter-spacing="1.5">BRASIL</text>
+                        <text x="122" y="85" fill="#0F172A" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="43" letter-spacing="1.5">TERRA</text>
+                        <text x="124" y="101" fill="#334155" font-family="'Inter', sans-serif" font-weight="600" font-size="10.2" letter-spacing="2.6">CONSULTORIA E VIABILIDADE</text>
+                    </svg>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
+                    <a href="#inicio" class="hover:text-bt-blue transition-colors">Início</a>
+                    <a href="#sobre" class="hover:text-bt-blue transition-colors">Sobre Nós</a>
+                    <a href="#servicos" class="hover:text-bt-blue transition-colors">Soluções</a>
+                    <a href="#metodologia" class="hover:text-bt-blue transition-colors">Como Trabalhamos</a>
+                    <a href="#simulador" class="hover:text-bt-blue transition-colors">Enquadramento</a>
+                    <a href="#contato" class="hover:text-bt-blue transition-colors">Contato</a>
+                </nav>
+
+                <!-- CTA Desktop -->
+                <div class="hidden lg:flex items-center">
+                    <a href="#contato" class="inline-flex items-center gap-2 bg-bt-blue hover:bg-bt-dark text-white font-bold text-sm px-5 py-3 rounded-xl shadow-md hover:shadow-lg transition-all duration-200">
+                        <span>Solicitar Diagnóstico</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-bt-gold"></i>
+                    </a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" type="button" aria-label="Abrir Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                    <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                    <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-bt-blue">Início</a>
+            <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-bt-blue">Sobre Nós</a>
+            <a href="#servicos" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-bt-blue">Soluções</a>
+            <a href="#metodologia" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-bt-blue">Como Trabalhamos</a>
+            <a href="#simulador" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-bt-blue">Enquadramento</a>
+            <a href="#contato" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-bt-blue">Contato</a>
+            <div class="pt-2 px-2">
+                <a href="#contato" class="mobile-link flex items-center justify-center gap-2 w-full bg-bt-gold hover:bg-bt-goldHover text-bt-dark font-bold py-3.5 rounded-xl shadow-gold">
+                    <span>Solicitar Diagnóstico</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION (PROPOSTA DE VALOR ESTRATÉGICA)                       -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="relative overflow-hidden text-white" style="background: linear-gradient(135deg, #041D44 0%, #072963 60%, #0A387B 100%);">
+        <!-- Elementos Geométricos Sutis no Fundo -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-white/[0.02] rounded-bl-[140px] pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-bt-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-12 right-10 hidden xl:block opacity-15 pointer-events-none">
+            <svg width="150" height="150" viewBox="0 0 110 110" fill="none">
+                <rect x="4" y="10" width="24" height="90" fill="#F5B81C"/>
+                <path d="M35 10H85C96.0457 10 105 18.9543 105 30V51H35V10Z" fill="#FFFFFF"/>
+                <rect x="35" y="58" width="70" height="42" fill="#F5B81C"/>
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 lg:py-24">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Coluna Esquerda: Headline em Branco, Subtítulo e CTAs -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-bt-gold animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-wide text-bt-gold uppercase">Inteligência Financeira &amp; FNO</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-[3.15rem] font-extrabold leading-[1.15] tracking-tight text-white">
+                        Investimento com segurança e previsibilidade através dos recursos do FNO.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl font-normal">
+                        A <strong class="text-white font-semibold">Brasil Terra Consultoria e Viabilidade</strong> estrutura projetos econômico-financeiros, realiza saneamento contábil e conduz a captação de recursos estratégicos para empresas e produtores rurais crescerem com previsibilidade.
+                    </p>
+
+                    <!-- Botões de Ação -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#contato" class="inline-flex items-center justify-center gap-2.5 bg-bt-gold hover:bg-bt-goldHover text-bt-dark font-bold text-base px-7 py-4 rounded-xl shadow-gold transition-all duration-200 transform hover:-translate-y-0.5">
+                            <span>Falar com um Consultor</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#simulador" class="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/15 text-white border border-white/25 font-semibold text-base px-7 py-4 rounded-xl backdrop-blur-sm transition-all duration-200">
+                            <span>Simular Enquadramento</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Card Visual "Indicadores de Viabilidade" -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/20 max-w-xl mx-auto lg:ml-auto">
+                        <!-- Cabeçalho do Card -->
+                        <div class="flex items-start justify-between gap-4 mb-5">
+                            <div class="flex items-start gap-3">
+                                <span class="w-2.5 h-11 rounded-sm bg-sky-500 shrink-0 mt-0.5"></span>
+                                <div>
+                                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                                        Indicadores de Viabilidade
+                                    </h2>
+                                    <p class="text-sm sm:text-base text-slate-500 font-medium mt-0.5">
+                                        Meu projeto é viável?
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+
+                        <!-- Diagrama Vetorial SVG Responsivo -->
+                        <div class="w-full overflow-hidden">
+                            <svg viewBox="0 0 560 355" class="w-full h-auto block" role="img" aria-label="Diagrama de Indicadores de Viabilidade: Investimentos, Receitas, Despesas e Caixa Livre conectados a Payback, TIR e VPL">
+                                <defs>
+                                    <marker id="bt-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 1 1 L 8 5 L 1 9 z" fill="#64748B"/>
+                                    </marker>
+                                    <marker id="bt-arrow-dark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                                        <path d="M 1 1 L 8 5 L 1 9 z" fill="#334155"/>
+                                    </marker>
+                                </defs>
+
+                                <!-- Cabeçalhos Diagonais: Ano 01, Ano 02, Ano 03 -->
+                                <g font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#475569">
+                                    <text x="205" y="45" transform="rotate(-42 205 45)">Ano 01</text>
+                                    <text x="255" y="45" transform="rotate(-42 255 45)">Ano 02</text>
+                                    <text x="305" y="45" transform="rotate(-42 305 45)">Ano 03</text>
+                                </g>
+
+                                <!-- Linha 1: (-) Investimentos -->
+                                <text x="22" y="88" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">(-)</text>
+                                <rect x="44" y="60" width="128" height="46" rx="8" fill="#F1F5F9"/>
+                                <text x="108" y="88" font-family="'Inter', sans-serif" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">Investimentos</text>
+                                <rect x="184" y="60" width="42" height="46" rx="6" fill="#FACC15"/>
+                                <rect x="234" y="60" width="42" height="46" rx="6" fill="#FACC15"/>
+                                <rect x="284" y="60" width="42" height="46" rx="6" fill="#FACC15"/>
+
+                                <!-- Linha 2: (+) Receitas -->
+                                <text x="22" y="146" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">(+)</text>
+                                <rect x="44" y="118" width="128" height="46" rx="8" fill="#F1F5F9"/>
+                                <text x="108" y="146" font-family="'Inter', sans-serif" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">Receitas</text>
+                                <rect x="184" y="118" width="42" height="46" rx="6" fill="#34D399"/>
+                                <rect x="234" y="118" width="42" height="46" rx="6" fill="#34D399"/>
+                                <rect x="284" y="118" width="42" height="46" rx="6" fill="#34D399"/>
+
+                                <!-- Linha 3: (-) Despesas -->
+                                <text x="22" y="204" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">(-)</text>
+                                <rect x="44" y="176" width="128" height="46" rx="8" fill="#F1F5F9"/>
+                                <text x="108" y="204" font-family="'Inter', sans-serif" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">Despesas</text>
+                                <rect x="184" y="176" width="42" height="46" rx="6" fill="#EF4444"/>
+                                <rect x="234" y="176" width="42" height="46" rx="6" fill="#EF4444"/>
+                                <rect x="284" y="176" width="42" height="46" rx="6" fill="#EF4444"/>
+
+                                <!-- Linha 4: (=) Caixa Livre -->
+                                <text x="22" y="262" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">(=)</text>
+                                <rect x="44" y="234" width="128" height="46" rx="8" fill="#F1F5F9"/>
+                                <text x="108" y="262" font-family="'Inter', sans-serif" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">Caixa Livre</text>
+
+                                <!-- Destaque Tracejado ao redor do Caixa Livre -->
+                                <rect x="178" y="228" width="154" height="58" rx="10" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                <rect x="184" y="234" width="42" height="46" rx="6" fill="#65A30D"/>
+                                <rect x="234" y="234" width="42" height="46" rx="6" fill="#65A30D"/>
+                                <rect x="284" y="234" width="42" height="46" rx="6" fill="#65A30D"/>
+
+                                <!-- Eixo Inferior: Inflação -->
+                                <line x1="184" y1="305" x2="326" y2="305" stroke="#334155" stroke-width="1.5" marker-start="url(#bt-arrow-dark)" marker-end="url(#bt-arrow-dark)"/>
+                                <text x="255" y="328" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">Inflação</text>
+
+                                <!-- Conectores Tracejados do Caixa Livre para PAYBACK, TIR e VPL -->
+                                <path d="M 332 257 L 368 257 L 368 141 L 392 141" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#bt-arrow)"/>
+                                <path d="M 368 199 L 392 199" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#bt-arrow)"/>
+                                <path d="M 368 257 L 392 257" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#bt-arrow)"/>
+
+                                <!-- Cards de Indicadores à Direita: PAYBACK, TIR, VPL -->
+                                <g font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700" fill="#1E293B" text-anchor="middle">
+                                    <rect x="400" y="118" width="142" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                                    <text x="471" y="146">PAYBACK</text>
+
+                                    <rect x="400" y="176" width="142" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                                    <text x="471" y="204">TIR</text>
+
+                                    <rect x="400" y="234" width="142" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                                    <text x="471" y="262">VPL</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SEÇÃO INSTITUCIONAL — SOBRE A BRASIL TERRA                         -->
+    <!-- ===================================================================== -->
+    <section id="sobre" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Coluna Visual com Bloco Geométrico da Marca -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative">
+                        <!-- Forma geométrica decorativa inspirada na logo -->
+                        <div class="absolute -top-5 -left-5 w-28 h-28 bg-bt-gold rounded-tl-3xl rounded-br-3xl -z-10"></div>
+                        <div class="absolute -bottom-5 -right-5 w-36 h-36 bg-bt-blue rounded-tr-[40px] rounded-bl-3xl -z-10"></div>
+                        
+                        <div class="rounded-3xl overflow-hidden shadow-soft border border-slate-200/80 bg-slate-100">
+                            <img 
+                                src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80" 
+                                alt="Análise Econômico-Financeira Brasil Terra"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x900/00388C/FFFFFF?text=Visao+Estrategica';"
+                                class="w-full h-[400px] sm:h-[460px] object-cover"
+                            >
+                        </div>
+
+                        <!-- Card Flutuante de Posicionamento -->
+                        <div class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-xl border border-slate-100">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-bt-blue text-bt-gold flex items-center justify-center shrink-0 font-display font-extrabold text-xl">
+                                    BT
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900">Ponte Técnica Entre Empresa e Capital</p>
+                                    <p class="text-xs text-slate-600 mt-0.5">Transformamos planos de expansão em dossiês sólidos para análise bancária.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Textual -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="inline-flex items-center gap-2 text-bt-blue font-bold text-xs uppercase tracking-widest mb-3">
+                        <span class="w-8 h-0.5 bg-bt-gold"></span>
+                        <span>Sobre a Brasil Terra</span>
+                    </div>
+                    
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
+                        Consultoria estratégica para decisões de investimento seguras e rentáveis.
+                    </h2>
+
+                    <div class="space-y-4 text-slate-600 text-base leading-relaxed mb-8">
+                        <p>
+                            A <strong class="text-slate-900 font-semibold">Brasil Terra Consultoria e Viabilidade</strong> nasceu para suprir uma necessidade crítica de empresários, indústrias e produtores rurais: traduzir o potencial real de um negócio para a linguagem técnica exigida pelas instituições financeiras e fundos de fomento.
+                        </p>
+                        <p>
+                            Muitos projetos lucrativos enfrentam atrasos ou reprovações por falhas na modelagem financeira, inconsistências contábeis ou inadequação das garantias. Nossa equipe atua de forma preventiva e analítica, estruturando cada etapa da operação antes mesmo do protocolo bancário.
+                        </p>
+                    </div>
+
+                    <!-- Cards de Missão, Visão e Valores -->
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-2xl bg-bt-light border border-slate-200/70">
+                            <div class="w-9 h-9 rounded-lg bg-bt-blue/10 text-bt-blue flex items-center justify-center mb-3">
+                                <i data-lucide="target" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1.5">Missão</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Viabilizar o acesso inteligente ao crédito por meio de engenharia financeira rigorosa e transparente.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-bt-light border border-slate-200/70">
+                            <div class="w-9 h-9 rounded-lg bg-bt-gold/20 text-bt-dark flex items-center justify-center mb-3">
+                                <i data-lucide="compass" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1.5">Visão</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Ser referência nacional em consultoria de viabilidade e estruturação de projetos produtivos.</p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-bt-light border border-slate-200/70">
+                            <div class="w-9 h-9 rounded-lg bg-bt-blue/10 text-bt-blue flex items-center justify-center mb-3">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1.5">Valores</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Ética, precisão técnica, confidencialidade absoluta e compromisso com o resultado do cliente.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bloco de Vídeo Institucional Responsivo -->
+            <div class="mt-16 lg:mt-20 reveal">
+                <div class="bg-bt-dark rounded-3xl p-6 sm:p-8 lg:p-10 shadow-soft border border-bt-blue/30 text-white">
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        
+                        <!-- Coluna de Contexto do Vídeo -->
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-bt-gold text-xs font-bold uppercase tracking-wider">
+                                <i data-lucide="play-circle" class="w-4 h-4"></i>
+                                <span>Apresentação Institucional &bull; 1min13s</span>
+                            </div>
+
+                            <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight text-white">
+                                Seu negócio está pronto para dar o próximo passo?
+                            </h3>
+
+                            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                                Assista à nossa mensagem institucional e entenda como estruturamos projetos de viabilidade econômico-financeira e alternativas de captação de recursos para pequenas e grandes empresas ou produtores rurais — seja para aquisição de imóvel, construção de sede própria, máquinas, equipamentos, veículos ou reforço de capital de giro.
+                            </p>
+
+                            <div class="pt-1 flex flex-wrap items-center gap-3 text-xs text-slate-300">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-bt-gold"></i>
+                                    <span>Empresas e Produtores Rurais</span>
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-bt-gold"></i>
+                                    <span>Eficiência e Previsibilidade</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Coluna do Player HTML5 (16:9 Responsivo) -->
+                        <div class="lg:col-span-7">
+                            <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#041D44] border-2 border-white/15 shadow-2xl">
+                                <video 
+                                    id="institucional-video"
+                                    class="w-full h-full object-contain bg-[#041D44]" 
+                                    controls 
+                                    playsinline 
+                                    preload="metadata" 
+                                    src="video_1.mp4">
+                                    Seu navegador não suporta a reprodução de vídeo HTML5.
+                                </video>
+
+                                <!-- Aviso Discreto de Fallback caso video_1.mp4 não esteja no servidor -->
+                                <div id="video-fallback-notice" class="hidden absolute inset-0 bg-bt-dark/95 flex flex-col items-center justify-center text-center p-6">
+                                    <div class="w-12 h-12 rounded-2xl bg-bt-gold/20 text-bt-gold flex items-center justify-center mb-3 border border-bt-gold/30">
+                                        <i data-lucide="film" class="w-6 h-6"></i>
+                                    </div>
+                                    <p class="text-sm font-bold text-white mb-1">Arquivo de vídeo aguardando publicação</p>
+                                    <p class="text-xs text-slate-300 max-w-md leading-relaxed">
+                                        Certifique-se de salvar o arquivo do vídeo com o nome <code class="px-1.5 py-0.5 rounded bg-white/10 text-bt-gold font-mono">video_1.mp4</code> na mesma pasta raiz do <code class="px-1.5 py-0.5 rounded bg-white/10 text-white font-mono">index.html</code> no repositório.
+                                    </p>
+                                </div>
+                            </div>
+                            <p class="mt-2.5 text-[11px] text-slate-400 flex items-center justify-between px-1">
+                                <span>Brasil Terra Consultoria e Viabilidade</span>
+                                <span>Ative o som no player para acompanhar a apresentação</span>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SEÇÃO DE SERVIÇOS / ÁREAS DE ATUAÇÃO                               -->
+    <!-- ===================================================================== -->
+    <section id="servicos" class="py-20 md:py-28 bg-bt-light border-y border-slate-200/70 brand-grid-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-2 text-bt-blue font-bold text-xs uppercase tracking-widest mb-3">
+                    <span class="w-6 h-0.5 bg-bt-gold"></span>
+                    <span>Soluções Estratégicas</span>
+                    <span class="w-6 h-0.5 bg-bt-gold"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+                    Engenharia financeira e estruturação de projetos sob medida
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Atuamos desde a concepção técnica e regularização documental até o enquadramento nas linhas de crédito e fomento mais adequadas ao seu negócio.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                <!-- Serviço 1: EVTE -->
+                <div class="reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/70 hover:border-bt-blue/40 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-bt-blue/10 text-bt-blue group-hover:bg-bt-blue group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                            <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">Projetos de Viabilidade (EVTE)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Estudos técnicos e econômico-financeiros completos com projeção de fluxo de caixa, VPL, TIR, payback e análise de sensibilidade para subsidiar decisões de investimento.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Projeções realistas de receitas, custos e margens</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Indicadores de retorno e capacidade de pagamento</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Adequação aos critérios de bancos e investidores</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contato" data-service="Projetos de Viabilidade (EVTE)" class="select-service-btn inline-flex items-center gap-1.5 text-sm font-bold text-bt-blue hover:text-bt-dark">
+                        <span>Saiba mais</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Serviço 2: Captação de Recursos -->
+                <div class="reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/70 hover:border-bt-blue/40 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-bt-gold/20 text-bt-dark group-hover:bg-bt-gold flex items-center justify-center mb-5 transition-colors">
+                            <i data-lucide="landmark" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">Captação de Recursos (FNO/BNDES)</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Estruturação e condução de operações de crédito junto a fundos constitucionais (como o FNO), bancos de desenvolvimento, BNDES e instituições financeiras parceiras.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Enquadramento em linhas com prazos e taxas competitivas</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Montagem de dossiê técnico e cronograma físico-financeiro</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Acompanhamento de exigências até a liberação</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contato" data-service="Captação de Recursos (FNO/BNDES)" class="select-service-btn inline-flex items-center gap-1.5 text-sm font-bold text-bt-blue hover:text-bt-dark">
+                        <span>Saiba mais</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Serviço 3: Análise Documental e Contábil -->
+                <div class="reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/70 hover:border-bt-blue/40 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-bt-blue/10 text-bt-blue group-hover:bg-bt-blue group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                            <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">Análise Documental e Contábil</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Diagnóstico e saneamento de demonstrativos contábeis, certidões, cadastros e documentação societária ou rural para eliminar gargalos antes da análise de crédito.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Leitura técnica de balanços, DRE, IRPF e LCDPR</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Identificação de pendências cadastrais e fiscais</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Checklist organizado para agilizar a aprovação</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contato" data-service="Análise Documental e Contábil" class="select-service-btn inline-flex items-center gap-1.5 text-sm font-bold text-bt-blue hover:text-bt-dark">
+                        <span>Saiba mais</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Serviço 4: Expansão Empresarial e Agronegócio -->
+                <div class="reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/70 hover:border-bt-blue/40 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-bt-gold/20 text-bt-dark group-hover:bg-bt-gold flex items-center justify-center mb-5 transition-colors">
+                            <i data-lucide="sprout" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">Expansão Empresarial e Agronegócio</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Planejamento financeiro e estruturação de investimentos para ampliação de plantas, aquisição de imóveis, máquinas, frota e projetos produtivos rurais.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Construção de sede própria, galpões e modernização</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Projetos adaptados aos ciclos do agronegócio e comércio</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Alinhamento de carência e prazos ao retorno do ativo</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contato" data-service="Expansão Empresarial e Agronegócio" class="select-service-btn inline-flex items-center gap-1.5 text-sm font-bold text-bt-blue hover:text-bt-dark">
+                        <span>Saiba mais</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Serviço 5: Reestruturação e Gestão de Garantias -->
+                <div class="reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/70 hover:border-bt-blue/40 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-bt-blue/10 text-bt-blue group-hover:bg-bt-blue group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                            <i data-lucide="shield" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">Reestruturação e Gestão de Garantias</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Organização do endividamento, alongamento de perfil de passivos e dimensionamento estratégico de garantias reais ou fiduciárias para destravar operações.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Avaliação da cobertura e liquidez das garantias</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Reorganização de compromissos e capital de giro</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Redução de atritos na formalização contratual</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contato" data-service="Reestruturação e Gestão de Garantias" class="select-service-btn inline-flex items-center gap-1.5 text-sm font-bold text-bt-blue hover:text-bt-dark">
+                        <span>Saiba mais</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Serviço 6: Assessoria Financeira e Governança -->
+                <div class="reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/70 hover:border-bt-blue/40 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-bt-gold/20 text-bt-dark group-hover:bg-bt-gold flex items-center justify-center mb-5 transition-colors">
+                            <i data-lucide="line-chart" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">Assessoria Financeira e Governança</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                            Acompanhamento contínuo de indicadores financeiros, orçamento empresarial e boas práticas de gestão para sustentar o crescimento com previsibilidade.
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Controle de fluxo de caixa e endividamento</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Preparação da empresa para novos ciclos de crédito</span></li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Suporte decisório recorrente à diretoria e sócios</span></li>
+                        </ul>
+                    </div>
+                    <a href="#contato" data-service="Assessoria Financeira e Governança" class="select-service-btn inline-flex items-center gap-1.5 text-sm font-bold text-bt-blue hover:text-bt-dark">
+                        <span>Saiba mais</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. METODOLOGIA DE TRABALHO (TIMELINE EM 4 ETAPAS)                     -->
+    <!-- ===================================================================== -->
+    <section id="metodologia" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-2 text-bt-blue font-bold text-xs uppercase tracking-widest mb-3">
+                    <span class="w-6 h-0.5 bg-bt-gold"></span>
+                    <span>Metodologia Brasil Terra</span>
+                    <span class="w-6 h-0.5 bg-bt-gold"></span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+                    Um processo estruturado do diagnóstico à liberação
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Trabalhamos com etapas claras e rigor técnico para que você tenha total visibilidade sobre o andamento e a viabilidade da operação.
+                </p>
+            </div>
+
+            <!-- Grid das 4 Etapas -->
+            <div class="relative grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Linha Conectora Desktop -->
+                <div class="hidden lg:block absolute top-10 left-[12%] right-[12%] h-0.5 bg-slate-200 z-0"></div>
+
+                <!-- Etapa 01 -->
+                <div class="reveal relative z-10 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+                    <div class="w-16 h-16 rounded-2xl bg-bt-blue text-white font-display font-extrabold text-xl flex items-center justify-center shadow-md mb-6 border-4 border-white">
+                        01
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2.5">Diagnóstico Inicial</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Entendimento profundo do objetivo de investimento, levantamento do histórico operacional, capacidade de pagamento e mapeamento patrimonial.
+                    </p>
+                </div>
+
+                <!-- Etapa 02 -->
+                <div class="reveal relative z-10 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+                    <div class="w-16 h-16 rounded-2xl bg-bt-blue text-white font-display font-extrabold text-xl flex items-center justify-center shadow-md mb-6 border-4 border-white">
+                        02
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2.5">Saneamento &amp; Enquadramento</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Regularização contábil, fiscal e documental, identificando a linha de crédito mais vantajosa (prazo, taxa e carência) para o perfil do cliente.
+                    </p>
+                </div>
+
+                <!-- Etapa 03 -->
+                <div class="reveal relative z-10 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+                    <div class="w-16 h-16 rounded-2xl bg-bt-blue text-white font-display font-extrabold text-xl flex items-center justify-center shadow-md mb-6 border-4 border-white">
+                        03
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2.5">Elaboração do Projeto</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Construção do Estudo de Viabilidade (EVTE), cronograma físico-financeiro e montagem completa do dossiê técnico exigido pelos analistas bancários.
+                    </p>
+                </div>
+
+                <!-- Etapa 04 -->
+                <div class="reveal relative z-10 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+                    <div class="w-16 h-16 rounded-2xl bg-bt-gold text-bt-dark font-display font-extrabold text-xl flex items-center justify-center shadow-gold mb-6 border-4 border-white">
+                        04
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2.5">Aprovação e Liberação</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Protocolo, defesa técnica junto aos comitês de crédito, suporte na formalização das garantias e acompanhamento até o efetivo desembolso.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. SIMULADOR RÁPIDO DE ENQUADRAMENTO DE CRÉDITO (INTERATIVO)          -->
+    <!-- ===================================================================== -->
+    <section id="simulador" class="py-20 md:py-28 bg-bt-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 brand-grid-bg pointer-events-none"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-12 reveal">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bt-gold/15 border border-bt-gold/30 text-bt-gold font-bold text-xs uppercase tracking-widest mb-4">
+                    <i data-lucide="calculator" class="w-4 h-4"></i>
+                    <span>Ferramenta Interativa</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
+                    Simulador Rápido de Enquadramento
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    Selecione o perfil do seu empreendimento, a finalidade e o valor estimado para visualizar a recomendação técnica inicial da nossa equipe.
+                </p>
+            </div>
+
+            <!-- Box do Simulador -->
+            <div class="reveal bg-white text-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-white/10">
+                <div class="grid lg:grid-cols-12">
+                    
+                    <!-- Controles à Esquerda -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 space-y-8">
+                        
+                        <!-- Passo 1: Perfil -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">
+                                1. Perfil do Proponente
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="sim-perfil-group">
+                                <button type="button" data-value="Empresa Urbana / Serviços" class="sim-perfil-btn active flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-bt-blue bg-bt-blue/5 text-bt-blue font-bold text-sm transition-all">
+                                    <i data-lucide="building-2" class="w-4 h-4"></i>
+                                    <span>Empresa Urbana</span>
+                                </button>
+                                <button type="button" data-value="Indústria / Agroindústria" class="sim-perfil-btn flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-slate-200 hover:border-bt-blue/40 text-slate-600 font-semibold text-sm transition-all">
+                                    <i data-lucide="factory" class="w-4 h-4"></i>
+                                    <span>Indústria / Comércio</span>
+                                </button>
+                                <button type="button" data-value="Produtor Rural" class="sim-perfil-btn flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 border-slate-200 hover:border-bt-blue/40 text-slate-600 font-semibold text-sm transition-all">
+                                    <i data-lucide="tractor" class="w-4 h-4"></i>
+                                    <span>Produtor Rural</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Passo 2: Finalidade -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">
+                                2. Finalidade do Recurso
+                            </label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="sim-objetivo-group">
+                                <button type="button" data-value="Expansão e Obras" class="sim-obj-btn active p-3 rounded-xl border-2 border-bt-blue bg-bt-blue/5 text-bt-blue font-bold text-xs sm:text-sm text-center transition-all">
+                                    Expansão / Obras
+                                </button>
+                                <button type="button" data-value="Máquinas e Frota" class="sim-obj-btn p-3 rounded-xl border-2 border-slate-200 hover:border-bt-blue/40 text-slate-600 font-semibold text-xs sm:text-sm text-center transition-all">
+                                    Máquinas / Frota
+                                </button>
+                                <button type="button" data-value="Capital de Giro" class="sim-obj-btn p-3 rounded-xl border-2 border-slate-200 hover:border-bt-blue/40 text-slate-600 font-semibold text-xs sm:text-sm text-center transition-all">
+                                    Capital de Giro
+                                </button>
+                                <button type="button" data-value="Infraestrutura Rural" class="sim-obj-btn p-3 rounded-xl border-2 border-slate-200 hover:border-bt-blue/40 text-slate-600 font-semibold text-xs sm:text-sm text-center transition-all">
+                                    Custeio / Invest. Rural
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Passo 3: Valor Estimado -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <label for="sim-valor-range" class="text-sm font-bold text-slate-900 uppercase tracking-wider">
+                                    3. Investimento Estimado
+                                </label>
+                                <span id="sim-valor-display" class="text-xl sm:text-2xl font-extrabold text-bt-blue font-display">
+                                    R$ 1.500.000
+                                </span>
+                            </div>
+                            <input type="range" id="sim-valor-range" min="150000" max="15000000" step="150000" value="1500000" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-400 font-medium mt-2">
+                                <span>R$ 150 mil</span>
+                                <span>R$ 7,5 milhões</span>
+                                <span>R$ 15 milhões+</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Resultado Dinâmico à Direita -->
+                    <div class="lg:col-span-5 bg-slate-50 border-t lg:border-t-0 lg:border-l border-slate-200 p-6 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-bt-blue bg-bt-blue/10 px-3 py-1 rounded-lg mb-4">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span>Recomendação Preliminar</span>
+                            </div>
+
+                            <h3 id="sim-result-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">
+                                Projeto de Viabilidade (EVTE) + Linha FNO / BNDES
+                            </h3>
+
+                            <p id="sim-result-desc" class="text-sm text-slate-600 leading-relaxed mb-6">
+                                Para operações empresariais acima de R$ 500 mil voltadas a expansão e obras, recomenda-se a estruturação de EVTE completo com projeção de fluxo de caixa de 5 a 10 anos.
+                            </p>
+
+                            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 space-y-2.5 mb-6">
+                                <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Requisitos Típicos Mapeados:</p>
+                                <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                    <span id="sim-req-1">Balanço Patrimonial e DRE dos últimos 3 exercícios</span>
+                                </div>
+                                <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                    <span id="sim-req-2">Orçamentos detalhados e cronograma físico-financeiro</span>
+                                </div>
+                                <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                    <span id="sim-req-3">Garantias reais compatíveis com o valor pleiteado</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" id="sim-send-btn" class="w-full inline-flex items-center justify-center gap-2.5 bg-bt-gold hover:bg-bt-goldHover text-bt-dark font-bold text-sm sm:text-base px-6 py-4 rounded-xl shadow-gold transition-all duration-200">
+                            <span>Enviar Cenário para Análise Técnica</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. DIFERENCIAIS & POR QUE ESCOLHER A BRASIL TERRA                     -->
+    <!-- ===================================================================== -->
+    <section class="py-20 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-bt-light to-slate-100/80 rounded-3xl p-8 sm:p-12 lg:p-16 border border-slate-200/80 reveal">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-bt-blue mb-3">Diferenciais Competitivos</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
+                            Por que confiar seu projeto à Brasil Terra?
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                            Não entregamos apenas planilhas. Entregamos segurança decisória, alinhamento regulatório e acompanhamento próximo até o recurso estar disponível na conta da sua empresa.
+                        </p>
+                        <a href="#contato" class="inline-flex items-center gap-2 font-bold text-sm text-bt-blue hover:text-bt-dark">
+                            <span>Agendar reunião de alinhamento</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+                        <div class="bg-white p-5 rounded-2xl shadow-card border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-bt-blue/10 text-bt-blue flex items-center justify-center mb-3">
+                                <i data-lucide="user-check" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-base mb-1.5">Atendimento Consultivo Sênior</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Diagnóstico personalizado conduzido por especialistas em análise de crédito e viabilidade.</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl shadow-card border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-bt-gold/20 text-bt-dark flex items-center justify-center mb-3">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-base mb-1.5">Visão Multidisciplinar</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Integração entre contabilidade, engenharia financeira, análise jurídica e exigências bancárias.</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl shadow-card border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-bt-gold/20 text-bt-dark flex items-center justify-center mb-3">
+                                <i data-lucide="lock" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-base mb-1.5">Sigilo e Governança</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Proteção rigorosa das informações estratégicas, fiscais e patrimoniais de cada cliente.</p>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl shadow-card border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-bt-blue/10 text-bt-blue flex items-center justify-center mb-3">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-base mb-1.5">Foco em Sustentabilidade</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Dimensionamos parcelas e prazos que preservam a liquidez e a saúde financeira do negócio.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. SEÇÃO DE CONTATO & FORMULÁRIO DE DIAGNÓSTICO                       -->
+    <!-- ===================================================================== -->
+    <section id="contato" class="py-20 md:py-28 bg-bt-light border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                
+                <!-- Coluna Esquerda: Informações Diretas -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="inline-flex items-center gap-2 text-bt-blue font-bold text-xs uppercase tracking-widest mb-3">
+                        <span class="w-8 h-0.5 bg-bt-gold"></span>
+                        <span>Fale Conosco</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+                        Pronto para estruturar o próximo passo da sua empresa?
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed mb-8">
+                        Preencha o formulário ou entre em contato pelos nossos canais diretos. Nossa equipe retornará para agendar uma conversa inicial sem compromisso.
+                    </p>
+
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-card">
+                            <div class="w-11 h-11 rounded-xl bg-bt-blue/10 text-bt-blue flex items-center justify-center shrink-0">
+                                <i data-lucide="phone-call" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Telefone &amp; WhatsApp</p>
+                                <p class="text-base font-bold text-slate-900 mt-0.5">(69) 99900-0000</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Atendimento de Segunda a Sexta, das 08h às 18h</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-card">
+                            <div class="w-11 h-11 rounded-xl bg-bt-gold/20 text-bt-dark flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">E-mail Corporativo</p>
+                                <p class="text-base font-bold text-slate-900 mt-0.5">contato@brasilterraconsultoria.com.br</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Envio de demandas, propostas e parcerias</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-card">
+                            <div class="w-11 h-11 rounded-xl bg-bt-blue/10 text-bt-blue flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Atuação Regional e Nacional</p>
+                                <p class="text-base font-bold text-slate-900 mt-0.5">Cacoal – RO | Atendimento em todo o Brasil</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Consultoria presencial e remota para empresas e produtores</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Formulário de Diagnóstico -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-slate-200/80">
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Solicite um Diagnóstico Técnico</h3>
+                        <p class="text-sm text-slate-500 mb-6">Informe seus dados e o objetivo do seu projeto para direcionarmos ao especialista ideal.</p>
+
+                        <!-- Caixa de Mensagem de Sucesso (Sem alert()) -->
+                        <div id="form-feedback" class="hidden mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-sm">Solicitação enviada com sucesso!</p>
+                                    <p class="text-xs sm:text-sm text-emerald-800 mt-1" id="form-feedback-text"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="contact-form" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nome" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nome Completo *</label>
+                                    <input type="text" id="nome" name="nome" required placeholder="Ex: João Carlos Silva" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-bt-blue focus:ring-4 focus:ring-bt-blue/10 outline-none text-sm transition-all">
+                                </div>
+                                <div>
+                                    <label for="empresa" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Empresa / Propriedade *</label>
+                                    <input type="text" id="empresa" name="empresa" required placeholder="Nome da empresa ou fazenda" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-bt-blue focus:ring-4 focus:ring-bt-blue/10 outline-none text-sm transition-all">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="telefone" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Telefone / WhatsApp *</label>
+                                    <input type="tel" id="telefone" name="telefone" required placeholder="(00) 00000-0000" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-bt-blue focus:ring-4 focus:ring-bt-blue/10 outline-none text-sm transition-all">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">E-mail Corporativo *</label>
+                                    <input type="email" id="email" name="email" required placeholder="nome@empresa.com.br" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-bt-blue focus:ring-4 focus:ring-bt-blue/10 outline-none text-sm transition-all">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="assunto" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Solução de Interesse *</label>
+                                    <select id="assunto" name="assunto" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-bt-blue focus:ring-4 focus:ring-bt-blue/10 outline-none text-sm bg-white transition-all">
+                                        <option value="Projetos de Viabilidade (EVTE)">Projetos de Viabilidade (EVTE)</option>
+                                        <option value="Captação de Recursos (FNO/BNDES)">Captação de Recursos (FNO/BNDES)</option>
+                                        <option value="Análise Documental e Contábil">Análise Documental e Contábil</option>
+                                        <option value="Expansão Empresarial e Agronegócio">Expansão Empresarial e Agronegócio</option>
+                                        <option value="Reestruturação e Gestão de Garantias">Reestruturação e Gestão de Garantias</option>
+                                        <option value="Assessoria Financeira e Governança">Assessoria Financeira e Governança</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="cidade" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Cidade / Estado</label>
+                                    <input type="text" id="cidade" name="cidade" placeholder="Ex: Cacoal - RO" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-bt-blue focus:ring-4 focus:ring-bt-blue/10 outline-none text-sm transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="mensagem" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Resumo da Demanda ou Projeto *</label>
+                                <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Descreva brevemente o objetivo do investimento, valor estimado ou necessidade de consultoria..." class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-bt-blue focus:ring-4 focus:ring-bt-blue/10 outline-none text-sm transition-all"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 bg-bt-blue hover:bg-bt-dark text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200">
+                                <span>Enviar Solicitação de Diagnóstico</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-bt-gold"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 9. RODAPÉ INSTITUCIONAL                                               -->
+    <!-- ===================================================================== -->
+    <footer class="bg-bt-dark text-slate-300 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Marca e Descrição -->
+                <div class="lg:col-span-5 space-y-5">
+                    <a href="#inicio" class="inline-block" aria-label="Brasil Terra Consultoria e Viabilidade">
+                        <!-- Logo Versão Fundo Escuro (SVG) -->
+                        <svg class="h-12 w-auto" viewBox="0 0 385 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="4" y="10" width="24" height="90" fill="#F5B81C"/>
+                            <path d="M35 10H85C96.0457 10 105 18.9543 105 30V51H35V10Z" fill="#00388C"/>
+                            <rect x="35" y="58" width="70" height="42" fill="#F5B81C"/>
+                            <text x="122" y="48" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="43" letter-spacing="1.5">BRASIL</text>
+                            <text x="122" y="85" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="43" letter-spacing="1.5">TERRA</text>
+                            <text x="124" y="101" fill="#CBD5E1" font-family="'Inter', sans-serif" font-weight="600" font-size="10.2" letter-spacing="2.6">CONSULTORIA E VIABILIDADE</text>
+                        </svg>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                        Consultoria especializada em estudos de viabilidade econômico-financeira, estruturação de projetos de investimento, saneamento contábil e captação de recursos estratégicos.
+                    </p>
+                </div>
+
+                <!-- Navegação Rápida -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#inicio" class="hover:text-bt-gold transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="hover:text-bt-gold transition-colors">Sobre a Brasil Terra</a></li>
+                        <li><a href="#servicos" class="hover:text-bt-gold transition-colors">Soluções e Serviços</a></li>
+                        <li><a href="#metodologia" class="hover:text-bt-gold transition-colors">Como Trabalhamos</a></li>
+                        <li><a href="#simulador" class="hover:text-bt-gold transition-colors">Simulador de Enquadramento</a></li>
+                        <li><a href="#contato" class="hover:text-bt-gold transition-colors">Solicitar Diagnóstico</a></li>
+                    </ul>
+                </div>
+
+                <!-- Soluções -->
+                <div class="lg:col-span-4">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Áreas de Especialidade</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li>Estudo de Viabilidade (EVTE)</li>
+                        <li>Captação de Recursos (FNO, BNDES, Finame)</li>
+                        <li>Análise Contábil, Fiscal e Cadastral</li>
+                        <li>Projetos Empresariais e do Agronegócio</li>
+                        <li>Gestão e Estruturação de Garantias</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 Brasil Terra Consultoria e Viabilidade. Todos os direitos reservados.</p>
+                <p>Engenharia Financeira &amp; Projetos Estratégicos</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- BOTÃO FLUTUANTE WHATSAPP (DISCRETO E ACESSÍVEL)                       -->
+    <!-- ===================================================================== -->
+    <a href="https://wa.me/5569999000000?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20um%20consultor%20da%20Brasil%20Terra%20Consultoria%20e%20Viabilidade." target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp" class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 group">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.79 1.48h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.49-8.42ZM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.63-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.43-9.88 9.89-9.88 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 0 1 2.89 6.99c0 5.45-4.44 9.86-9.88 9.86Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+        </svg>
+        <span class="hidden sm:inline text-sm font-bold">WhatsApp</span>
+    </a>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: INTERATIVIDADE, SIMULADOR E ANIMAÇÕES                     -->
+    <!-- ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inicializa ícones Lucide
+            lucide.createIcons();
+
+            // 1. Menu Mobile Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    iconOpen.classList.add('hidden');
+                    iconClose.classList.remove('hidden');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                }
+            }
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            // 2. Sombra no Header ao rolar
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('shadow-md');
+                } else {
+                    navbar.classList.remove('shadow-md');
+                }
+            });
+
+            // 3. Scroll Reveal Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 3.1 Fallback discreto caso video_1.mp4 ainda não esteja na raiz do servidor
+            const instVideo = document.getElementById('institucional-video');
+            const videoFallback = document.getElementById('video-fallback-notice');
+            if (instVideo && videoFallback) {
+                instVideo.addEventListener('error', () => {
+                    videoFallback.classList.remove('hidden');
+                });
+            }
+
+            // 4. Simulador Rápido de Enquadramento
+            let simState = {
+                perfil: 'Empresa Urbana / Serviços',
+                objetivo: 'Expansão e Obras',
+                valor: 1500000
+            };
+
+            const perfilBtns = document.querySelectorAll('.sim-perfil-btn');
+            const objBtns = document.querySelectorAll('.sim-obj-btn');
+            const valorRange = document.getElementById('sim-valor-range');
+            const valorDisplay = document.getElementById('sim-valor-display');
+
+            const resTitle = document.getElementById('sim-result-title');
+            const resDesc = document.getElementById('sim-result-desc');
+            const req1 = document.getElementById('sim-req-1');
+            const req2 = document.getElementById('sim-req-2');
+            const req3 = document.getElementById('sim-req-3');
+            const simSendBtn = document.getElementById('sim-send-btn');
+
+            function formatBRL(num) {
+                return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+            }
+
+            function updateSimulatorOutput() {
+                valorDisplay.textContent = formatBRL(simState.valor);
+
+                const isRural = simState.perfil === 'Produtor Rural';
+                const isHighValue = simState.valor >= 1000000;
+
+                if (isRural) {
+                    resTitle.textContent = 'Projeto Técnico Rural + Linhas FNO Rural / BNDES Agro';
+                    resDesc.textContent = `Para ${simState.perfil} com foco em ${simState.objetivo.toLowerCase()} (${formatBRL(simState.valor)}), recomendamos enquadramento em linhas rurais com carência alinhada ao ciclo produtivo.`;
+                    req1.textContent = 'IRPF, LCDPR (Livro Caixa Digital do Produtor Rural) e ITR';
+                    req2.textContent = 'Matrículas atualizadas, CAR, CCIR e licenciamento ambiental';
+                    req3.textContent = 'Projeto técnico agropecuário e dimensionamento de garantias';
+                } else if (isHighValue) {
+                    resTitle.textContent = 'Projeto de Viabilidade (EVTE) + Linha FNO / BNDES';
+                    resDesc.textContent = `Para ${simState.perfil} buscando ${simState.objetivo.toLowerCase()} no porte de ${formatBRL(simState.valor)}, exige-se EVTE completo com fluxo de caixa projetado e indicadores de retorno.`;
+                    req1.textContent = 'Balanço Patrimonial e DRE auditados dos últimos 3 exercícios';
+                    req2.textContent = 'Orçamentos detalhados e cronograma físico-financeiro';
+                    req3.textContent = 'Garantias reais (imóveis ou equipamentos) compatíveis com a operação';
+                } else {
+                    resTitle.textContent = 'Saneamento Cadastral + Crédito Empresarial Estruturado';
+                    resDesc.textContent = `Para ${simState.perfil} com demanda de ${formatBRL(simState.valor)} em ${simState.objetivo.toLowerCase()}, priorizamos a organização contábil e comprovação de capacidade de pagamento.`;
+                    req1.textContent = 'Relação de faturamento dos últimos 12 meses e DRE';
+                    req2.textContent = 'Regularidade fiscal (CNDs) e atualização cadastral bancária';
+                    req3.textContent = 'Plano simplificado de aplicação dos recursos e garantias';
+                }
+            }
+
+            perfilBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    perfilBtns.forEach(b => {
+                        b.classList.remove('active', 'border-bt-blue', 'bg-bt-blue/5', 'text-bt-blue', 'font-bold');
+                        b.classList.add('border-slate-200', 'text-slate-600', 'font-semibold');
+                    });
+                    btn.classList.add('active', 'border-bt-blue', 'bg-bt-blue/5', 'text-bt-blue', 'font-bold');
+                    btn.classList.remove('border-slate-200', 'text-slate-600', 'font-semibold');
+                    simState.perfil = btn.dataset.value;
+                    updateSimulatorOutput();
+                });
+            });
+
+            objBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    objBtns.forEach(b => {
+                        b.classList.remove('active', 'border-bt-blue', 'bg-bt-blue/5', 'text-bt-blue', 'font-bold');
+                        b.classList.add('border-slate-200', 'text-slate-600', 'font-semibold');
+                    });
+                    btn.classList.add('active', 'border-bt-blue', 'bg-bt-blue/5', 'text-bt-blue', 'font-bold');
+                    btn.classList.remove('border-slate-200', 'text-slate-600', 'font-semibold');
+                    simState.objetivo = btn.dataset.value;
+                    updateSimulatorOutput();
+                });
+            });
+
+            valorRange.addEventListener('input', (e) => {
+                simState.valor = Number(e.target.value);
+                updateSimulatorOutput();
+            });
+
+            // Transferir dados do Simulador para o Formulário de Contato
+            simSendBtn.addEventListener('click', () => {
+                const assuntoSelect = document.getElementById('assunto');
+                const mensagemField = document.getElementById('mensagem');
+
+                assuntoSelect.value = simState.perfil === 'Produtor Rural' 
+                    ? 'Expansão Empresarial e Agronegócio' 
+                    : 'Captação de Recursos (FNO/BNDES)';
+
+                mensagemField.value = `Olá! Realizei uma simulação no site da Brasil Terra com os seguintes parâmetros:\n- Perfil: ${simState.perfil}\n- Finalidade: ${simState.objetivo}\n- Investimento Estimado: ${formatBRL(simState.valor)}\n\nGostaria de agendar uma análise técnica de viabilidade.`;
+
+                document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => document.getElementById('nome').focus(), 600);
+            });
+
+            // 5. Seleção rápida de serviço nos cards
+            document.querySelectorAll('.select-service-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const serviceName = btn.dataset.service;
+                    const assuntoSelect = document.getElementById('assunto');
+                    if (serviceName && assuntoSelect) {
+                        assuntoSelect.value = serviceName;
+                    }
+                });
+            });
+
+            // 6. Envio do Formulário de Contato (Sem alert())
+            const contactForm = document.getElementById('contact-form');
+            const feedbackBox = document.getElementById('form-feedback');
+            const feedbackText = document.getElementById('form-feedback-text');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nome = document.getElementById('nome').value.trim();
+                const assunto = document.getElementById('assunto').value;
+
+                feedbackText.textContent = `Obrigado, ${nome}! Recebemos sua demanda sobre "${assunto}". Um consultor da Brasil Terra entrará em contato em breve.`;
+                feedbackBox.classList.remove('hidden');
+                contactForm.reset();
+                feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        });
+    </script>
+</body>
+</html>
