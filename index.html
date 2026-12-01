@@ -440,26 +440,16 @@
                         <!-- Coluna do Player HTML5 (16:9 Responsivo) -->
                         <div class="lg:col-span-7">
                             <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#041D44] border-2 border-white/15 shadow-2xl">
-                                <video 
-                                    id="institucional-video"
-                                    class="w-full h-full object-contain bg-[#041D44]" 
-                                    controls 
-                                    playsinline 
-                                    preload="metadata" 
-                                    src="video_1.mp4">
-                                    Seu navegador não suporta a reprodução de vídeo HTML5.
-                                </video>
-
-                                <!-- Aviso Discreto de Fallback caso video_1.mp4 não esteja no servidor -->
-                                <div id="video-fallback-notice" class="hidden absolute inset-0 bg-bt-dark/95 flex flex-col items-center justify-center text-center p-6">
-                                    <div class="w-12 h-12 rounded-2xl bg-bt-gold/20 text-bt-gold flex items-center justify-center mb-3 border border-bt-gold/30">
-                                        <i data-lucide="film" class="w-6 h-6"></i>
-                                    </div>
-                                    <p class="text-sm font-bold text-white mb-1">Arquivo de vídeo aguardando publicação</p>
-                                    <p class="text-xs text-slate-300 max-w-md leading-relaxed">
-                                        Certifique-se de salvar o arquivo do vídeo com o nome <code class="px-1.5 py-0.5 rounded bg-white/10 text-bt-gold font-mono">video_1.mp4</code> na mesma pasta raiz do <code class="px-1.5 py-0.5 rounded bg-white/10 text-white font-mono">index.html</code> no repositório.
-                                    </p>
-                                </div>
+                           <div class="relative w-full max-w-[340px] mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-[#041D44] border-2 border-white/15 shadow-2xl">
+    <iframe 
+        class="w-full h-full border-0"
+        src="https://www.youtube.com/embed/tWY-7Wn0lX4?rel=0" 
+        title="Apresentação Institucional - Brasil Terra Consultoria e Viabilidade"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+    </iframe>
+</div>
                             </div>
                             <p class="mt-2.5 text-[11px] text-slate-400 flex items-center justify-between px-1">
                                 <span>Brasil Terra Consultoria e Viabilidade</span>
