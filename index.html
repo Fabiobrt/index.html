@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brasil Terra | Consultoria e Viabilidade Econômico-Financeira</title>
-    <meta name="description" content="Consultoria especializada em estudos de viabilidade econômico-financeira (EVTE), captação de recursos (FNO, BNDES), análise contábil e estruturação de projetos empresariais e rurais.">
+    <meta name="description" content="Consultoria especializada em estudos de viabilidade econômico-financeira (EVTE), captação de recursos (FNO, BASA, BNDES), análise contábil e estruturação de projetos empresariais e rurais.">
     
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -510,9 +510,9 @@
                         <div class="w-12 h-12 rounded-xl bg-bt-gold/20 text-bt-dark group-hover:bg-bt-gold flex items-center justify-center mb-5 transition-colors">
                             <i data-lucide="landmark" class="w-6 h-6"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">Captação de Recursos (FNO/BNDES)</h3>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2.5">Captação de Recursos (FNO/BASA)</h3>
                         <p class="text-sm text-slate-600 leading-relaxed mb-5">
-                            Estruturação e condução de operações de crédito junto a fundos constitucionais (como o FNO), bancos de desenvolvimento, BNDES e instituições financeiras parceiras.
+                            Estruturação e condução de operações de crédito junto a fundos constitucionais (como o FNO) e tambem (FNO EMPRESARIAL), pelo Banco (BASA) e instituições financeiras parceiras,como o (BNDES).
                         </p>
                         <ul class="space-y-2 text-xs text-slate-600 mb-6">
                             <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Enquadramento em linhas com prazos e taxas competitivas</span></li>
@@ -520,7 +520,7 @@
                             <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-bt-blue shrink-0"></i><span>Acompanhamento de exigências até a liberação</span></li>
                         </ul>
                     </div>
-                    <a href="#contato" data-service="Captação de Recursos (FNO/BNDES)" class="select-service-btn inline-flex items-center gap-1.5 text-sm font-bold text-bt-blue hover:text-bt-dark">
+                    <a href="#contato" data-service="Captação de Recursos (FNO/BASA)" class="select-service-btn inline-flex items-center gap-1.5 text-sm font-bold text-bt-blue hover:text-bt-dark">
                         <span>Saiba mais</span>
                         <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
                     </a>
@@ -788,7 +788,7 @@
                             </div>
 
                             <h3 id="sim-result-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">
-                                Projeto de Viabilidade (EVTE) + Linha FNO / BNDES
+                                Projeto de Viabilidade (EVTE) + Linha FNO
                             </h3>
 
                             <p id="sim-result-desc" class="text-sm text-slate-600 leading-relaxed mb-6">
@@ -983,7 +983,7 @@
                                     <label for="assunto" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Solução de Interesse *</label>
                                     <select id="assunto" name="assunto" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-bt-blue focus:ring-4 focus:ring-bt-blue/10 outline-none text-sm bg-white transition-all">
                                         <option value="Projetos de Viabilidade (EVTE)">Projetos de Viabilidade (EVTE)</option>
-                                        <option value="Captação de Recursos (FNO/BNDES)">Captação de Recursos (FNO/BNDES)</option>
+                                        <option value="Captação de Recursos (FNO/BASA)">Captação de Recursos (FNO/BASA)</option>
                                         <option value="Análise Documental e Contábil">Análise Documental e Contábil</option>
                                         <option value="Expansão Empresarial e Agronegócio">Expansão Empresarial e Agronegócio</option>
                                         <option value="Reestruturação e Gestão de Garantias">Reestruturação e Gestão de Garantias</option>
@@ -1056,7 +1056,7 @@
                     <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Áreas de Especialidade</h4>
                     <ul class="space-y-2.5 text-sm text-slate-400">
                         <li>Estudo de Viabilidade (EVTE)</li>
-                        <li>Captação de Recursos (FNO, BNDES, Finame)</li>
+                        <li>Captação de Recursos (FNO, BASA, Finame)</li>
                         <li>Análise Contábil, Fiscal e Cadastral</li>
                         <li>Projetos Empresariais e do Agronegócio</li>
                         <li>Gestão e Estruturação de Garantias</li>
@@ -1181,13 +1181,13 @@
                 const isHighValue = simState.valor >= 1000000;
 
                 if (isRural) {
-                    resTitle.textContent = 'Projeto Técnico Rural + Linhas FNO Rural / BNDES Agro';
+                    resTitle.textContent = 'Projeto Técnico Rural + Linhas FNO Rural';
                     resDesc.textContent = `Para ${simState.perfil} com foco em ${simState.objetivo.toLowerCase()} (${formatBRL(simState.valor)}), recomendamos enquadramento em linhas rurais com carência alinhada ao ciclo produtivo.`;
                     req1.textContent = 'IRPF, LCDPR (Livro Caixa Digital do Produtor Rural) e ITR';
                     req2.textContent = 'Matrículas atualizadas, CAR, CCIR e licenciamento ambiental';
                     req3.textContent = 'Projeto técnico agropecuário e dimensionamento de garantias';
                 } else if (isHighValue) {
-                    resTitle.textContent = 'Projeto de Viabilidade (EVTE) + Linha FNO / BNDES';
+                    resTitle.textContent = 'Projeto de Viabilidade (EVTE) + Linha FNO / BASA';
                     resDesc.textContent = `Para ${simState.perfil} buscando ${simState.objetivo.toLowerCase()} no porte de ${formatBRL(simState.valor)}, exige-se EVTE completo com fluxo de caixa projetado e indicadores de retorno.`;
                     req1.textContent = 'Balanço Patrimonial e DRE auditados dos últimos 3 exercícios';
                     req2.textContent = 'Orçamentos detalhados e cronograma físico-financeiro';
@@ -1239,7 +1239,7 @@
 
                 assuntoSelect.value = simState.perfil === 'Produtor Rural' 
                     ? 'Expansão Empresarial e Agronegócio' 
-                    : 'Captação de Recursos (FNO/BNDES)';
+                    : 'Captação de Recursos (FNO/BASA)';
 
                 mensagemField.value = `Olá! Realizei uma simulação no site da Brasil Terra com os seguintes parâmetros:\n- Perfil: ${simState.perfil}\n- Finalidade: ${simState.objetivo}\n- Investimento Estimado: ${formatBRL(simState.valor)}\n\nGostaria de agendar uma análise técnica de viabilidade.`;
 
