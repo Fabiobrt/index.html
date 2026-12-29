@@ -25,10 +25,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -53,9 +53,9 @@
                         }
                     },
                     boxShadow: {
-                        'soft': '0 10px 40px -10px rgba(4, 29, 68, 0.08)',
-                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
-                        'gold': '0 10px 25px -5px rgba(245, 184, 28, 0.35)'
+                        'soft': '0 14px 42px -14px rgba(4, 29, 68, 0.12)',
+                        'card': '0 6px 24px -6px rgba(15, 23, 42, 0.06)',
+                        'gold': '0 12px 28px -6px rgba(245, 184, 28, 0.35)'
                     }
                 }
             }
@@ -63,7 +63,7 @@
     </script>
 
     <style>
-        /* Estilos Base e Utilitários */
+        /* Estilos Base e Utilitários Executivos */
         body {
             font-family: 'Inter', sans-serif;
             color: #0F172A;
@@ -72,12 +72,18 @@
         h1, h2, h3, h4, .font-display {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
-        
+
+        /* Barra de progresso de leitura */
+        #reading-progress {
+            width: 0%;
+            transition: width 0.12s linear;
+        }
+
         /* Animação de Revelação no Scroll */
         .reveal {
             opacity: 0;
-            transform: translateY(24px);
-            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(22px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal.active {
             opacity: 1;
@@ -90,7 +96,7 @@
             background-size: 24px 24px;
         }
 
-        /* Animação moderna no menu e cartões */
+        /* Sublinhado executivo no menu */
         .nav-link { position: relative; }
         .nav-link::after {
             content: '';
@@ -103,8 +109,30 @@
             transition: width 0.25s ease;
         }
         .nav-link:hover::after, .nav-link.is-active::after { width: 100%; }
-        .modern-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
-        .modern-card:hover { transform: translateY(-3px); }
+        .nav-link.is-active { color: #00388C; }
+
+        /* Cartões executivos */
+        .modern-card {
+            position: relative;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .modern-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 2px;
+            border-radius: 0 0 999px 999px;
+            background: linear-gradient(90deg, #00388C, #F5B81C);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .modern-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 36px -14px rgba(4, 29, 68, 0.16);
+        }
+        .modern-card:hover::before { opacity: 1; }
 
         /* Custom Range Slider */
         input[type="range"] {
@@ -143,7 +171,7 @@
     <header id="navbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                
+
                 <!-- Logo Vetorial Oficial Brasil Terra -->
                 <a href="#inicio" class="flex items-center group focus:outline-none" aria-label="Brasil Terra Consultoria e Viabilidade - Início">
                     <svg class="h-11 sm:h-12 w-auto transition-transform duration-200 group-hover:scale-[1.01]" viewBox="0 0 385 110" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -163,6 +191,7 @@
                     <a href="#servicos" class="nav-link hover:text-bt-blue transition-colors">Soluções</a>
                     <a href="#metodologia" class="nav-link hover:text-bt-blue transition-colors">Como Trabalhamos</a>
                     <a href="#simulador" class="nav-link hover:text-bt-blue transition-colors">Enquadramento</a>
+                    <a href="#faq" class="nav-link hover:text-bt-blue transition-colors">FAQ</a>
                     <a href="#contato" class="nav-link hover:text-bt-blue transition-colors">Contato</a>
                 </nav>
 
@@ -175,11 +204,16 @@
                 </div>
 
                 <!-- Botão Menu Mobile -->
-                <button id="mobile-menu-btn" type="button" aria-label="Abrir Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                <button id="mobile-menu-btn" type="button" aria-label="Abrir Menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
                     <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
                     <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
                 </button>
             </div>
+        </div>
+
+        <!-- Barra de progresso executiva -->
+        <div class="w-full h-[2px] bg-slate-100">
+            <div id="reading-progress" class="h-full bg-gradient-to-r from-bt-blue via-bt-gold to-bt-goldHover"></div>
         </div>
 
         <!-- Menu Mobile Dropdown -->
@@ -189,6 +223,7 @@
             <a href="#servicos" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-bt-blue">Soluções</a>
             <a href="#metodologia" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-bt-blue">Como Trabalhamos</a>
             <a href="#simulador" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-bt-blue">Enquadramento</a>
+            <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-bt-blue">FAQ</a>
             <a href="#contato" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-50 hover:text-bt-blue">Contato</a>
             <div class="pt-2 px-2">
                 <a href="#contato" class="mobile-link flex items-center justify-center gap-2 w-full bg-bt-gold hover:bg-bt-goldHover text-bt-dark font-bold py-3.5 rounded-xl shadow-gold">
@@ -202,7 +237,7 @@
     <!-- ===================================================================== -->
     <!-- 2. HERO SECTION (PROPOSTA DE VALOR ESTRATÉGICA)                       -->
     <!-- ===================================================================== -->
-    <section id="inicio" class="relative overflow-hidden text-white" style="background: linear-gradient(135deg, #041D44 0%, #072963 60%, #0A387B 100%);">
+    <section id="inicio" class="relative overflow-hidden text-white" style="background: linear-gradient(135deg, #031736 0%, #041D44 45%, #072963 82%, #0A387B 100%);">
         <!-- Elementos Geométricos Sutis no Fundo -->
         <div class="absolute top-0 right-0 w-1/2 h-full bg-white/[0.02] rounded-bl-[140px] pointer-events-none"></div>
         <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-bt-gold/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -216,7 +251,7 @@
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 lg:py-24">
             <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                
+
                 <!-- Coluna Esquerda: Headline em Branco, Subtítulo e CTAs -->
                 <div class="lg:col-span-6 space-y-6">
                     <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
@@ -224,7 +259,7 @@
                         <span class="text-xs sm:text-sm font-semibold tracking-wide text-bt-gold uppercase">Inteligência Financeira &amp; FNO</span>
                     </div>
 
-                    <h1 style="line-height: 1.35;" class="text-3xl sm:text-4xl lg:text-[3rem] font-extrabold leading-[1.35] tracking-tight text-white">
+                    <h1 style="line-height: 1.32;" class="text-3xl sm:text-4xl lg:text-[3rem] font-extrabold tracking-tight text-white">
                         Investimento com segurança e previsibilidade através dos recursos do FNO.
                     </h1>
 
@@ -242,15 +277,31 @@
                             <span>Simular Enquadramento</span>
                         </a>
                     </div>
+
+                    <!-- Faixa Executiva de Garantia -->
+                    <div class="pt-4 border-t border-white/10 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-300">
+                        <span class="inline-flex items-center gap-1.5">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-bt-gold"></i>
+                            <span>Modelagem EVTE &amp; Fluxo de Caixa</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i data-lucide="building-2" class="w-4 h-4 text-bt-gold"></i>
+                            <span>Saneamento para FNO / BASA</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-bt-gold"></i>
+                            <span>Base em Cacoal – RO</span>
+                        </span>
+                    </div>
                 </div>
 
                 <!-- Coluna Direita: Card Visual "Indicadores de Viabilidade" -->
                 <div class="lg:col-span-6">
-                    <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/20 max-w-xl mx-auto lg:ml-auto">
+                    <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200/80 max-w-xl mx-auto lg:ml-auto">
                         <!-- Cabeçalho do Card -->
                         <div class="flex items-start justify-between gap-4 mb-5">
                             <div class="flex items-start gap-3">
-                                <span class="w-2.5 h-11 rounded-sm bg-sky-500 shrink-0 mt-0.5"></span>
+                                <span class="w-2.5 h-11 rounded-sm bg-bt-blue shrink-0 mt-0.5"></span>
                                 <div>
                                     <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-tight">
                                         Indicadores de Viabilidade
@@ -260,7 +311,7 @@
                                     </p>
                                 </div>
                             </div>
-                            <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-bt-blue text-bt-gold flex items-center justify-center shrink-0 shadow-sm">
                                 <i data-lucide="trending-up" class="w-5 h-5"></i>
                             </div>
                         </div>
@@ -277,14 +328,12 @@
                                     </marker>
                                 </defs>
 
-                                <!-- Cabeçalhos Diagonais: Ano 01, Ano 02, Ano 03 -->
                                 <g font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#475569">
                                     <text x="205" y="45" transform="rotate(-42 205 45)">Ano 01</text>
                                     <text x="255" y="45" transform="rotate(-42 255 45)">Ano 02</text>
                                     <text x="305" y="45" transform="rotate(-42 305 45)">Ano 03</text>
                                 </g>
 
-                                <!-- Linha 1: (-) Investimentos -->
                                 <text x="22" y="88" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">(-)</text>
                                 <rect x="44" y="60" width="128" height="46" rx="8" fill="#F1F5F9"/>
                                 <text x="108" y="88" font-family="'Inter', sans-serif" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">Investimentos</text>
@@ -292,7 +341,6 @@
                                 <rect x="234" y="60" width="42" height="46" rx="6" fill="#FACC15"/>
                                 <rect x="284" y="60" width="42" height="46" rx="6" fill="#FACC15"/>
 
-                                <!-- Linha 2: (+) Receitas -->
                                 <text x="22" y="146" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">(+)</text>
                                 <rect x="44" y="118" width="128" height="46" rx="8" fill="#F1F5F9"/>
                                 <text x="108" y="146" font-family="'Inter', sans-serif" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">Receitas</text>
@@ -300,7 +348,6 @@
                                 <rect x="234" y="118" width="42" height="46" rx="6" fill="#34D399"/>
                                 <rect x="284" y="118" width="42" height="46" rx="6" fill="#34D399"/>
 
-                                <!-- Linha 3: (-) Despesas -->
                                 <text x="22" y="204" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">(-)</text>
                                 <rect x="44" y="176" width="128" height="46" rx="8" fill="#F1F5F9"/>
                                 <text x="108" y="204" font-family="'Inter', sans-serif" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">Despesas</text>
@@ -308,27 +355,22 @@
                                 <rect x="234" y="176" width="42" height="46" rx="6" fill="#EF4444"/>
                                 <rect x="284" y="176" width="42" height="46" rx="6" fill="#EF4444"/>
 
-                                <!-- Linha 4: (=) Caixa Livre -->
                                 <text x="22" y="262" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#475569" text-anchor="middle">(=)</text>
                                 <rect x="44" y="234" width="128" height="46" rx="8" fill="#F1F5F9"/>
                                 <text x="108" y="262" font-family="'Inter', sans-serif" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">Caixa Livre</text>
 
-                                <!-- Destaque Tracejado ao redor do Caixa Livre -->
                                 <rect x="178" y="228" width="154" height="58" rx="10" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
                                 <rect x="184" y="234" width="42" height="46" rx="6" fill="#65A30D"/>
                                 <rect x="234" y="234" width="42" height="46" rx="6" fill="#65A30D"/>
                                 <rect x="284" y="234" width="42" height="46" rx="6" fill="#65A30D"/>
 
-                                <!-- Eixo Inferior: Inflação -->
                                 <line x1="184" y1="305" x2="326" y2="305" stroke="#334155" stroke-width="1.5" marker-start="url(#bt-arrow-dark)" marker-end="url(#bt-arrow-dark)"/>
                                 <text x="255" y="328" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#334155" text-anchor="middle">Inflação</text>
 
-                                <!-- Conectores Tracejados do Caixa Livre para PAYBACK, TIR e VPL -->
                                 <path d="M 332 257 L 368 257 L 368 141 L 392 141" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#bt-arrow)"/>
                                 <path d="M 368 199 L 392 199" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#bt-arrow)"/>
                                 <path d="M 368 257 L 392 257" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#bt-arrow)"/>
 
-                                <!-- Cards de Indicadores à Direita: PAYBACK, TIR, VPL -->
                                 <g font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700" fill="#1E293B" text-anchor="middle">
                                     <rect x="400" y="118" width="142" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
                                     <text x="471" y="146">PAYBACK</text>
@@ -354,24 +396,22 @@
     <section id="sobre" class="py-20 md:py-28 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-                
+
                 <!-- Coluna Visual com Bloco Geométrico da Marca -->
                 <div class="lg:col-span-5 reveal">
                     <div class="relative">
-                        <!-- Forma geométrica decorativa inspirada na logo -->
                         <div class="absolute -top-5 -left-5 w-28 h-28 bg-bt-gold rounded-tl-3xl rounded-br-3xl -z-10"></div>
                         <div class="absolute -bottom-5 -right-5 w-36 h-36 bg-bt-blue rounded-tr-[40px] rounded-bl-3xl -z-10"></div>
-                        
+
                         <div class="rounded-3xl overflow-hidden shadow-soft border border-slate-200/80 bg-slate-100">
-                            <img 
-                                src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80" 
+                            <img
+                                src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=900&q=80"
                                 alt="Análise Econômico-Financeira Brasil Terra"
                                 onerror="this.onerror=null;this.src='https://placehold.co/800x900/00388C/FFFFFF?text=Visao+Estrategica';"
                                 class="w-full h-[400px] sm:h-[460px] object-cover"
                             >
                         </div>
 
-                        <!-- Card Flutuante de Posicionamento -->
                         <div class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-xl border border-slate-100">
                             <div class="flex items-center gap-4">
                                 <div class="w-12 h-12 rounded-xl bg-bt-blue text-bt-gold flex items-center justify-center shrink-0 font-display font-extrabold text-xl">
@@ -392,7 +432,7 @@
                         <span class="w-8 h-0.5 bg-bt-gold"></span>
                         <span>Sobre a Brasil Terra</span>
                     </div>
-                    
+
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight mb-6">
                         Consultoria estratégica para decisões de investimento seguras e rentáveis.
                     </h2>
@@ -406,9 +446,8 @@
                         </p>
                     </div>
 
-                    <!-- Cards de Missão, Visão e Valores -->
                     <div class="grid sm:grid-cols-3 gap-4">
-                        <div class="p-5 rounded-2xl bg-bt-light border border-slate-200/70">
+                        <div class="modern-card p-5 rounded-2xl bg-bt-light border border-slate-200/80">
                             <div class="w-9 h-9 rounded-lg bg-bt-blue/10 text-bt-blue flex items-center justify-center mb-3">
                                 <i data-lucide="target" class="w-5 h-5"></i>
                             </div>
@@ -416,7 +455,7 @@
                             <p class="text-xs text-slate-600 leading-relaxed">Viabilizar o acesso inteligente ao crédito por meio de engenharia financeira rigorosa e transparente.</p>
                         </div>
 
-                        <div class="p-5 rounded-2xl bg-bt-light border border-slate-200/70">
+                        <div class="modern-card p-5 rounded-2xl bg-bt-light border border-slate-200/80">
                             <div class="w-9 h-9 rounded-lg bg-bt-gold/20 text-bt-dark flex items-center justify-center mb-3">
                                 <i data-lucide="compass" class="w-5 h-5"></i>
                             </div>
@@ -424,7 +463,7 @@
                             <p class="text-xs text-slate-600 leading-relaxed">Ser referência nacional em consultoria de viabilidade e estruturação de projetos produtivos.</p>
                         </div>
 
-                        <div class="p-5 rounded-2xl bg-bt-light border border-slate-200/70">
+                        <div class="modern-card p-5 rounded-2xl bg-bt-light border border-slate-200/80">
                             <div class="w-9 h-9 rounded-lg bg-bt-blue/10 text-bt-blue flex items-center justify-center mb-3">
                                 <i data-lucide="award" class="w-5 h-5"></i>
                             </div>
@@ -440,8 +479,7 @@
             <div class="mt-16 lg:mt-20 reveal">
                 <div class="bg-bt-dark rounded-3xl p-6 sm:p-8 lg:p-10 shadow-soft border border-bt-blue/30 text-white">
                     <div class="grid lg:grid-cols-12 gap-8 items-center">
-                        
-                        <!-- Coluna de Contexto do Vídeo -->
+
                         <div class="lg:col-span-5 space-y-4">
                             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-bt-gold text-xs font-bold uppercase tracking-wider">
                                 <i data-lucide="play-circle" class="w-4 h-4"></i>
@@ -468,14 +506,13 @@
                             </div>
                         </div>
 
-                        <!-- Coluna do Player HTML5 -->
                         <div class="lg:col-span-7 flex flex-col items-center">
                             <div class="relative w-full max-w-[270px] aspect-[9/16] rounded-2xl overflow-hidden bg-[#041D44] border-2 border-white/15 shadow-2xl">
-                                <iframe 
+                                <iframe
                                     class="w-full h-full border-0"
-                                    src="https://www.youtube.com/embed/tWY-7Wn0lX4?rel=0" 
+                                    src="https://www.youtube.com/embed/tWY-7Wn0lX4?rel=0"
                                     title="Apresentação Institucional - Brasil Terra Consultoria e Viabilidade"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                     referrerpolicy="strict-origin-when-cross-origin"
                                     allowfullscreen>
                                 </iframe>
@@ -514,7 +551,7 @@
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
 
                 <!-- Serviço 1: EVTE -->
-                <div class="modern-card reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/70 hover:border-bt-blue/40 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                <div class="modern-card reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/80 hover:border-bt-blue/40 flex flex-col justify-between group">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-bt-blue/10 text-bt-blue group-hover:bg-bt-blue group-hover:text-white flex items-center justify-center mb-5 transition-colors">
                             <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
@@ -536,7 +573,7 @@
                 </div>
 
                 <!-- Serviço 2: Captação de Recursos -->
-                <div class="modern-card reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/70 hover:border-bt-blue/40 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                <div class="modern-card reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/80 hover:border-bt-blue/40 flex flex-col justify-between group">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-bt-gold/20 text-bt-dark group-hover:bg-bt-gold flex items-center justify-center mb-5 transition-colors">
                             <i data-lucide="landmark" class="w-6 h-6"></i>
@@ -558,7 +595,7 @@
                 </div>
 
                 <!-- Serviço 3: Análise Documental e Contábil -->
-                <div class="modern-card reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/70 hover:border-bt-blue/40 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                <div class="modern-card reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/80 hover:border-bt-blue/40 flex flex-col justify-between group">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-bt-blue/10 text-bt-blue group-hover:bg-bt-blue group-hover:text-white flex items-center justify-center mb-5 transition-colors">
                             <i data-lucide="file-check-2" class="w-6 h-6"></i>
@@ -580,7 +617,7 @@
                 </div>
 
                 <!-- Serviço 4: Expansão Empresarial e Agronegócio -->
-                <div class="modern-card reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/70 hover:border-bt-blue/40 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                <div class="modern-card reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/80 hover:border-bt-blue/40 flex flex-col justify-between group">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-bt-gold/20 text-bt-dark group-hover:bg-bt-gold flex items-center justify-center mb-5 transition-colors">
                             <i data-lucide="sprout" class="w-6 h-6"></i>
@@ -602,7 +639,7 @@
                 </div>
 
                 <!-- Serviço 5: Reestruturação e Gestão de Garantias -->
-                <div class="modern-card reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/70 hover:border-bt-blue/40 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                <div class="modern-card reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/80 hover:border-bt-blue/40 flex flex-col justify-between group">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-bt-blue/10 text-bt-blue group-hover:bg-bt-blue group-hover:text-white flex items-center justify-center mb-5 transition-colors">
                             <i data-lucide="shield" class="w-6 h-6"></i>
@@ -624,7 +661,7 @@
                 </div>
 
                 <!-- Serviço 6: Assessoria Financeira e Governança -->
-                <div class="modern-card reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/70 hover:border-bt-blue/40 hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                <div class="modern-card reveal bg-white rounded-2xl p-7 shadow-card border border-slate-200/80 hover:border-bt-blue/40 flex flex-col justify-between group">
                     <div>
                         <div class="w-12 h-12 rounded-xl bg-bt-gold/20 text-bt-dark group-hover:bg-bt-gold flex items-center justify-center mb-5 transition-colors">
                             <i data-lucide="line-chart" class="w-6 h-6"></i>
@@ -654,7 +691,7 @@
     <!-- ===================================================================== -->
     <section id="metodologia" class="py-20 md:py-28 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
+
             <div class="max-w-3xl mx-auto text-center mb-16 reveal">
                 <div class="inline-flex items-center gap-2 text-bt-blue font-bold text-xs uppercase tracking-widest mb-3">
                     <span class="w-6 h-0.5 bg-bt-gold"></span>
@@ -669,13 +706,10 @@
                 </p>
             </div>
 
-            <!-- Grid das 4 Etapas -->
             <div class="relative grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Linha Conectora Desktop -->
                 <div class="hidden lg:block absolute top-10 left-[12%] right-[12%] h-0.5 bg-slate-200 z-0"></div>
 
-                <!-- Etapa 01 -->
-                <div class="reveal relative z-10 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+                <div class="modern-card reveal relative z-10 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
                     <div class="w-16 h-16 rounded-2xl bg-bt-blue text-white font-display font-extrabold text-xl flex items-center justify-center shadow-md mb-6 border-4 border-white">
                         01
                     </div>
@@ -685,8 +719,7 @@
                     </p>
                 </div>
 
-                <!-- Etapa 02 -->
-                <div class="reveal relative z-10 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+                <div class="modern-card reveal relative z-10 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
                     <div class="w-16 h-16 rounded-2xl bg-bt-gold text-bt-dark font-display font-extrabold text-xl flex items-center justify-center shadow-gold mb-6 border-4 border-white">
                         02
                     </div>
@@ -696,8 +729,7 @@
                     </p>
                 </div>
 
-                <!-- Etapa 03 -->
-                <div class="reveal relative z-10 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+                <div class="modern-card reveal relative z-10 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
                     <div class="w-16 h-16 rounded-2xl bg-bt-blue text-white font-display font-extrabold text-xl flex items-center justify-center shadow-md mb-6 border-4 border-white">
                         03
                     </div>
@@ -707,8 +739,7 @@
                     </p>
                 </div>
 
-                <!-- Etapa 04 -->
-                <div class="reveal relative z-10 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+                <div class="modern-card reveal relative z-10 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
                     <div class="w-16 h-16 rounded-2xl bg-bt-gold text-bt-dark font-display font-extrabold text-xl flex items-center justify-center shadow-gold mb-6 border-4 border-white">
                         04
                     </div>
@@ -726,7 +757,7 @@
     <!-- ===================================================================== -->
     <section id="simulador" class="py-20 md:py-28 bg-bt-dark text-white relative overflow-hidden">
         <div class="absolute inset-0 opacity-10 brand-grid-bg pointer-events-none"></div>
-        
+
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mx-auto text-center mb-12 reveal">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bt-gold/15 border border-bt-gold/30 text-bt-gold font-bold text-xs uppercase tracking-widest mb-4">
@@ -741,14 +772,10 @@
                 </p>
             </div>
 
-            <!-- Box do Simulador -->
             <div class="reveal bg-white text-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-white/10">
                 <div class="grid lg:grid-cols-12">
-                    
-                    <!-- Controles à Esquerda -->
+
                     <div class="lg:col-span-7 p-6 sm:p-10 space-y-8">
-                        
-                        <!-- Passo 1: Perfil -->
                         <div>
                             <label class="block text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">
                                 1. Perfil do Proponente
@@ -769,7 +796,6 @@
                             </div>
                         </div>
 
-                        <!-- Passo 2: Finalidade -->
                         <div>
                             <label class="block text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">
                                 2. Finalidade do Recurso
@@ -790,7 +816,6 @@
                             </div>
                         </div>
 
-                        <!-- Passo 3: Valor Estimado -->
                         <div>
                             <div class="flex items-center justify-between mb-3">
                                 <label for="sim-valor-range" class="text-sm font-bold text-slate-900 uppercase tracking-wider">
@@ -807,10 +832,8 @@
                                 <span>R$ 15 milhões+</span>
                             </div>
                         </div>
-
                     </div>
 
-                    <!-- Resultado Dinâmico à Direita -->
                     <div class="lg:col-span-5 bg-slate-50 border-t lg:border-t-0 lg:border-l border-slate-200 p-6 sm:p-10 flex flex-col justify-between">
                         <div>
                             <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-bt-blue bg-bt-blue/10 px-3 py-1 rounded-lg mb-4">
@@ -947,7 +970,7 @@
 
                 <!-- Coluna das Perguntas (Direita) -->
                 <div class="lg:col-span-7 space-y-4 reveal">
-                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
+                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:border-bt-blue/40 open:shadow-card transition-all">
                         <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
                             <span>A Brasil Terra atende tanto empresas (CNPJ) quanto produtores rurais?</span>
                             <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
@@ -957,7 +980,7 @@
                         </div>
                     </details>
 
-                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
+                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:border-bt-blue/40 open:shadow-card transition-all">
                         <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
                             <span>Quais documentos costumam ser pedidos no diagnóstico inicial?</span>
                             <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
@@ -967,7 +990,7 @@
                         </div>
                     </details>
 
-                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
+                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:border-bt-blue/40 open:shadow-card transition-all">
                         <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
                             <span>Vocês auxiliam na adequação para linhas do FNO e Banco da Amazônia (BASA)?</span>
                             <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
@@ -977,7 +1000,7 @@
                         </div>
                     </details>
 
-                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
+                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:border-bt-blue/40 open:shadow-card transition-all">
                         <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
                             <span>O atendimento é apenas presencial em Cacoal – RO?</span>
                             <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
@@ -987,7 +1010,7 @@
                         </div>
                     </details>
 
-                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
+                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:border-bt-blue/40 open:shadow-card transition-all">
                         <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
                             <span>Ter um projeto técnico garante a aprovação do crédito?</span>
                             <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
@@ -1008,8 +1031,7 @@
     <section id="contato" class="py-20 md:py-28 bg-bt-light border-t border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-12 gap-12">
-                
-                <!-- Coluna Esquerda: Informações Diretas -->
+
                 <div class="lg:col-span-5 reveal">
                     <div class="inline-flex items-center gap-2 text-bt-blue font-bold text-xs uppercase tracking-widest mb-3">
                         <span class="w-8 h-0.5 bg-bt-gold"></span>
@@ -1058,13 +1080,11 @@
                     </div>
                 </div>
 
-                <!-- Coluna Direita: Formulário de Diagnóstico -->
                 <div class="lg:col-span-7 reveal">
-                    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-slate-200/80">
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-slate-200/80 border-t-4 border-t-bt-blue">
                         <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Solicite um Diagnóstico Técnico</h3>
                         <p class="text-sm text-slate-500 mb-6">Informe seus dados e o objetivo do seu projeto para direcionarmos ao especialista ideal.</p>
 
-                        <!-- Caixa de Mensagem de Sucesso -->
                         <div id="form-feedback" class="hidden mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
                             <div class="flex items-start gap-3">
                                 <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
@@ -1139,11 +1159,9 @@
     <footer class="bg-bt-dark text-slate-300 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-                
-                <!-- Marca e Descrição -->
+
                 <div class="lg:col-span-5 space-y-5">
                     <a href="#inicio" class="inline-block" aria-label="Brasil Terra Consultoria e Viabilidade">
-                        <!-- Logo Versão Fundo Escuro (SVG) -->
                         <svg class="h-12 w-auto" viewBox="0 0 385 110" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect x="4" y="10" width="24" height="90" fill="#F5B81C"/>
                             <path d="M35 10H85C96.0457 10 105 18.9543 105 30V51H35V10Z" fill="#00388C"/>
@@ -1158,7 +1176,6 @@
                     </p>
                 </div>
 
-                <!-- Navegação Rápida -->
                 <div class="lg:col-span-3">
                     <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navegação</h4>
                     <ul class="space-y-2.5 text-sm">
@@ -1172,7 +1189,6 @@
                     </ul>
                 </div>
 
-                <!-- Soluções -->
                 <div class="lg:col-span-4">
                     <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Áreas de Especialidade</h4>
                     <ul class="space-y-2.5 text-sm text-slate-400">
@@ -1208,7 +1224,6 @@
     <!-- ===================================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Inicializa ícones Lucide
             lucide.createIcons();
 
             // 1. Menu Mobile Toggle
@@ -1224,31 +1239,52 @@
                     mobileMenu.classList.remove('hidden');
                     iconOpen.classList.add('hidden');
                     iconClose.classList.remove('hidden');
+                    mobileBtn.setAttribute('aria-expanded', 'true');
                 } else {
                     mobileMenu.classList.add('hidden');
                     iconOpen.classList.remove('hidden');
                     iconClose.classList.add('hidden');
+                    mobileBtn.setAttribute('aria-expanded', 'false');
                 }
             }
 
             mobileBtn.addEventListener('click', toggleMenu);
             mobileLinks.forEach(link => {
                 link.addEventListener('click', () => {
-                    if (!mobileMenu.classList.contains('hidden')) {
-                        toggleMenu();
-                    }
+                    if (!mobileMenu.classList.contains('hidden')) toggleMenu();
                 });
             });
 
-            // 2. Sombra no Header ao rolar
+            // 2. Barra de progresso, sombra do Header e destaque ativo do menu
             const navbar = document.getElementById('navbar');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 20) {
-                    navbar.classList.add('shadow-md');
-                } else {
-                    navbar.classList.remove('shadow-md');
-                }
-            });
+            const progressBar = document.getElementById('reading-progress');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = Array.from(navLinks)
+                .map(link => document.querySelector(link.getAttribute('href')))
+                .filter(Boolean);
+
+            function updateScrollState() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+
+                if (progressBar) progressBar.style.width = `${progress}%`;
+                if (scrollTop > 20) navbar.classList.add('shadow-md');
+                else navbar.classList.remove('shadow-md');
+
+                const currentPos = scrollTop + 150;
+                let activeId = sections[0]?.id || '';
+                sections.forEach(sec => {
+                    if (sec.offsetTop <= currentPos) activeId = sec.id;
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.toggle('is-active', link.getAttribute('href') === `#${activeId}`);
+                });
+            }
+
+            window.addEventListener('scroll', updateScrollState, { passive: true });
+            updateScrollState();
 
             // 3. Scroll Reveal Observer
             const revealElements = document.querySelectorAll('.reveal');
@@ -1358,8 +1394,8 @@
                 const assuntoSelect = document.getElementById('assunto');
                 const mensagemField = document.getElementById('mensagem');
 
-                assuntoSelect.value = simState.perfil === 'Produtor Rural' 
-                    ? 'Expansão Empresarial e Agronegócio' 
+                assuntoSelect.value = simState.perfil === 'Produtor Rural'
+                    ? 'Expansão Empresarial e Agronegócio'
                     : 'Captação de Recursos (FNO/BASA)';
 
                 mensagemField.value = `Olá! Realizei uma simulação no site da Brasil Terra com os seguintes parâmetros:\n- Perfil: ${simState.perfil}\n- Finalidade: ${simState.objetivo}\n- Investimento Estimado: ${formatBRL(simState.valor)}\n\nGostaria de agendar uma análise técnica de viabilidade.`;
