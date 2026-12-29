@@ -89,11 +89,6 @@
             background-image: radial-gradient(rgba(0, 56, 140, 0.07) 1px, transparent 1px);
             background-size: 24px 24px;
         }
-/* Padrão Geométrico Sutil Inspirado na Marca */
-        .brand-grid-bg {
-            background-image: radial-gradient(rgba(0, 56, 140, 0.07) 1px, transparent 1px);
-            background-size: 24px 24px;
-        }
 
         /* Animação moderna no menu e cartões */
         .nav-link { position: relative; }
@@ -110,6 +105,7 @@
         .nav-link:hover::after, .nav-link.is-active::after { width: 100%; }
         .modern-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
         .modern-card:hover { transform: translateY(-3px); }
+
         /* Custom Range Slider */
         input[type="range"] {
             -webkit-appearance: none;
@@ -162,13 +158,13 @@
 
                 <!-- Menu Desktop -->
                 <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
-                    <a href="#inicio" class="hover:text-bt-blue transition-colors">Início</a>
-                    <a href="#sobre" class="hover:text-bt-blue transition-colors">Sobre Nós</a>
-                    <a href="#servicos" class="hover:text-bt-blue transition-colors">Soluções</a>
-                    <a href="#metodologia" class="hover:text-bt-blue transition-colors">Como Trabalhamos</a>
-                    <a href="#simulador" class="hover:text-bt-blue transition-colors">Enquadramento</a>
-                    <a href="#contato" class="hover:text-bt-blue transition-colors">Contato</a>
-                </nav-link>
+                    <a href="#inicio" class="nav-link hover:text-bt-blue transition-colors">Início</a>
+                    <a href="#sobre" class="nav-link hover:text-bt-blue transition-colors">Sobre Nós</a>
+                    <a href="#servicos" class="nav-link hover:text-bt-blue transition-colors">Soluções</a>
+                    <a href="#metodologia" class="nav-link hover:text-bt-blue transition-colors">Como Trabalhamos</a>
+                    <a href="#simulador" class="nav-link hover:text-bt-blue transition-colors">Enquadramento</a>
+                    <a href="#contato" class="nav-link hover:text-bt-blue transition-colors">Contato</a>
+                </nav>
 
                 <!-- CTA Desktop -->
                 <div class="hidden lg:flex items-center">
@@ -210,7 +206,7 @@
         <!-- Elementos Geométricos Sutis no Fundo -->
         <div class="absolute top-0 right-0 w-1/2 h-full bg-white/[0.02] rounded-bl-[140px] pointer-events-none"></div>
         <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-bt-gold/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute top-20 right-10 hidden xl:block opacity-15 pointer-events-none">
+        <div class="absolute top-28 right-10 hidden xl:block opacity-15 pointer-events-none">
             <svg width="150" height="150" viewBox="0 0 110 110" fill="none">
                 <rect x="4" y="10" width="24" height="90" fill="#F5B81C"/>
                 <path d="M35 10H85C96.0457 10 105 18.9543 105 30V51H35V10Z" fill="#FFFFFF"/>
@@ -472,22 +468,22 @@
                             </div>
                         </div>
 
-                        <!-- Coluna do Player HTML5 (16:9 Responsivo) -->
-<div class="lg:col-span-7 flex flex-col items-center">
-    <div class="relative w-full max-w-[270px] aspect-[9/16] rounded-2xl overflow-hidden bg-[#041D44] border-2 border-white/15 shadow-2xl">
-        <iframe 
-            class="w-full h-full border-0"
-            src="https://www.youtube.com/embed/tWY-7Wn0lX4?rel=0" 
-            title="Apresentação Institucional - Brasil Terra Consultoria e Viabilidade"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-        </iframe>
-    </div>
-    <p class="mt-3 text-[11px] text-slate-400 text-center">
-        Brasil Terra Consultoria e Viabilidade &bull; Ative o som no player
-    </p>
-</div>
+                        <!-- Coluna do Player HTML5 -->
+                        <div class="lg:col-span-7 flex flex-col items-center">
+                            <div class="relative w-full max-w-[270px] aspect-[9/16] rounded-2xl overflow-hidden bg-[#041D44] border-2 border-white/15 shadow-2xl">
+                                <iframe 
+                                    class="w-full h-full border-0"
+                                    src="https://www.youtube.com/embed/tWY-7Wn0lX4?rel=0" 
+                                    title="Apresentação Institucional - Brasil Terra Consultoria e Viabilidade"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <p class="mt-3 text-[11px] text-slate-400 text-center">
+                                Brasil Terra Consultoria e Viabilidade &bull; Ative o som no player
+                            </p>
+                        </div>
 
                     </div>
                 </div>
@@ -916,93 +912,96 @@
             </div>
         </div>
     </section>
-<!-- ===================================================================== -->
-<!-- PERGUNTAS FREQUENTES (FAQ)                                            -->
-<!-- ===================================================================== -->
-<section id="faq" class="py-20 md:py-24 bg-white border-t border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div class="text-center mb-12 reveal">
-            <div class="inline-flex items-center gap-2 text-bt-blue font-bold text-xs uppercase tracking-widest mb-3">
-                <span class="w-6 h-0.5 bg-bt-gold"></span>
-                <span>Dúvidas Frequentes</span>
-                <span class="w-6 h-0.5 bg-bt-gold"></span>
-            </div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-                Perguntas Frequentes
-            </h2>
-            <p class="text-slate-600 text-base">
-                Respostas diretas sobre viabilidade, documentação e estruturação de projetos.
-            </p>
-        </div>
-<div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <!-- Coluna da Imagem (Esquerda, fixa ao rolar) -->
-            <div class="lg:col-span-5 lg:sticky lg:top-28 reveal">
-                <div class="rounded-3xl overflow-hidden shadow-soft border border-slate-200/80 bg-bt-dark">
-                    <img
-                        src="/faq-cacoal.jpg"
-                        alt="Cacoal - RO - Atendimento Regional - Brasil Terra Consultoria e Viabilidade"
-                        class="w-full h-[380px] lg:h-[520px] object-cover"
-                    >
+    <!-- ===================================================================== -->
+    <!-- PERGUNTAS FREQUENTES (FAQ)                                            -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-20 md:py-24 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center mb-12 reveal">
+                <div class="inline-flex items-center gap-2 text-bt-blue font-bold text-xs uppercase tracking-widest mb-3">
+                    <span class="w-6 h-0.5 bg-bt-gold"></span>
+                    <span>Dúvidas Frequentes</span>
+                    <span class="w-6 h-0.5 bg-bt-gold"></span>
                 </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                    Perguntas Frequentes
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Respostas diretas sobre viabilidade, documentação e estruturação de projetos.
+                </p>
             </div>
 
-            <!-- Coluna das Perguntas (Direita) -->
-            <div class="lg:col-span-7 space-y-4 reveal">
-                
-            <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
-                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
-                    <span>A Brasil Terra atende tanto empresas (CNPJ) quanto produtores rurais?</span>
-                    <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
-                </summary>
-                <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                    Sim. Estruturamos projetos para comércios, indústrias, prestadores de serviço e produtores rurais, adequando a análise documental e o enquadramento ao perfil do proponente.
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                <!-- Coluna da Imagem (Esquerda, fixa ao rolar) -->
+                <div class="lg:col-span-5 lg:sticky lg:top-28">
+                    <div class="rounded-3xl overflow-hidden shadow-soft border border-slate-200/80 bg-bt-dark">
+                        <img
+                            src="/faq-cacoal.jpg"
+                            alt="Cacoal - RO - Atendimento Regional - Brasil Terra Consultoria e Viabilidade"
+                            class="w-full h-[380px] lg:h-[520px] object-cover"
+                        >
+                    </div>
                 </div>
-            </details>
 
-            <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
-                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
-                    <span>Quais documentos costumam ser pedidos no diagnóstico inicial?</span>
-                    <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
-                </summary>
-                <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                    Em geral, partimos de documentos cadastrais, balanço e DRE (ou IRPF/LCDPR no agro), faturamento recente, orçamentos do investimento e informações básicas sobre garantias para mapear pendências antes do protocolo.
-                </div>
-            </details>
+                <!-- Coluna das Perguntas (Direita) -->
+                <div class="lg:col-span-7 space-y-4 reveal">
+                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
+                        <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
+                            <span>A Brasil Terra atende tanto empresas (CNPJ) quanto produtores rurais?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                        </summary>
+                        <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                            Sim. Estruturamos projetos para comércios, indústrias, prestadores de serviço e produtores rurais, adequando a análise documental e o enquadramento ao perfil do proponente.
+                        </div>
+                    </details>
 
-            <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
-                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
-                    <span>Vocês auxiliam na adequação para linhas do FNO e Banco da Amazônia (BASA)?</span>
-                    <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
-                </summary>
-                <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                    Sim. Organizamos o dossiê técnico, o estudo de viabilidade e o saneamento prévio para reduzir inconsistências cadastrais, contábeis ou jurídicas durante a análise.
-                </div>
-            </details>
+                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
+                        <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
+                            <span>Quais documentos costumam ser pedidos no diagnóstico inicial?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                        </summary>
+                        <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                            Em geral, partimos de documentos cadastrais, balanço e DRE (ou IRPF/LCDPR no agro), faturamento recente, orçamentos do investimento e informações básicas sobre garantias para mapear pendências antes do protocolo.
+                        </div>
+                    </details>
 
-            <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
-                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
-                    <span>O atendimento é apenas presencial em Cacoal – RO?</span>
-                    <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
-                </summary>
-                <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                    Não. Mantemos base em Cacoal – RO e também realizamos triagem, reuniões e acompanhamento remoto para clientes de outras regiões.
-                </div>
-            </details>
+                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
+                        <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
+                            <span>Vocês auxiliam na adequação para linhas do FNO e Banco da Amazônia (BASA)?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                        </summary>
+                        <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                            Sim. Organizamos o dossiê técnico, o estudo de viabilidade e o saneamento prévio para reduzir inconsistências cadastrais, contábeis ou jurídicas durante a análise.
+                        </div>
+                    </details>
 
-            <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
-                <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
-                    <span>Ter um projeto técnico garante a aprovação do crédito?</span>
-                    <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
-                </summary>
-                <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                    Não. A decisão final de crédito, taxas e limites cabe exclusivamente à instituição financeira, mas a estruturação técnica aumenta a clareza do pleito e evita reprovações por falhas evitáveis.
+                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
+                        <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
+                            <span>O atendimento é apenas presencial em Cacoal – RO?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                        </summary>
+                        <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                            Não. Mantemos base em Cacoal – RO e também realizamos triagem, reuniões e acompanhamento remoto para clientes de outras regiões.
+                        </div>
+                    </details>
+
+                    <details class="group rounded-2xl border border-slate-200/90 bg-bt-light open:bg-white open:shadow-card transition-all">
+                        <summary class="flex cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 font-bold text-slate-900 text-sm sm:text-base list-none">
+                            <span>Ter um projeto técnico garante a aprovação do crédito?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-bt-blue shrink-0 transition-transform duration-200 group-open:rotate-180"></i>
+                        </summary>
+                        <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                            Não. A decisão final de crédito, taxas e limites cabe exclusivamente à instituição financeira, mas a estruturação técnica aumenta a clareza do pleito e evita reprovações por falhas evitáveis.
+                        </div>
+                    </details>
                 </div>
-            </details>
+            </div>
+
         </div>
+    </section>
 
-    </div>
-</section>
     <!-- ===================================================================== -->
     <!-- 8. SEÇÃO DE CONTATO & FORMULÁRIO DE DIAGNÓSTICO                       -->
     <!-- ===================================================================== -->
@@ -1065,7 +1064,7 @@
                         <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Solicite um Diagnóstico Técnico</h3>
                         <p class="text-sm text-slate-500 mb-6">Informe seus dados e o objetivo do seu projeto para direcionarmos ao especialista ideal.</p>
 
-                        <!-- Caixa de Mensagem de Sucesso (Sem alert()) -->
+                        <!-- Caixa de Mensagem de Sucesso -->
                         <div id="form-feedback" class="hidden mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
                             <div class="flex items-start gap-3">
                                 <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
@@ -1168,6 +1167,7 @@
                         <li><a href="#servicos" class="hover:text-bt-gold transition-colors">Soluções e Serviços</a></li>
                         <li><a href="#metodologia" class="hover:text-bt-gold transition-colors">Como Trabalhamos</a></li>
                         <li><a href="#simulador" class="hover:text-bt-gold transition-colors">Simulador de Enquadramento</a></li>
+                        <li><a href="#faq" class="hover:text-bt-gold transition-colors">Perguntas Frequentes</a></li>
                         <li><a href="#contato" class="hover:text-bt-gold transition-colors">Solicitar Diagnóstico</a></li>
                     </ul>
                 </div>
@@ -1379,7 +1379,7 @@
                 });
             });
 
-            // 6. Envio do Formulário de Contato (Sem alert())
+            // 6. Envio do Formulário de Contato
             const contactForm = document.getElementById('contact-form');
             const feedbackBox = document.getElementById('form-feedback');
             const feedbackText = document.getElementById('form-feedback-text');
